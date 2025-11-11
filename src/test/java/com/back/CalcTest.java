@@ -15,13 +15,13 @@ public class CalcTest {
     @Test
     @DisplayName("2+1==3")
     void t2() {
-        assertThat(Calc.run("2+1")).isEqualTo(2);
+        assertThat(Calc.run("2+1")).isEqualTo(3);
     }
 
     @Test
     @DisplayName("2+2==4")
     void t3() {
-        assertThat(Calc.run("2+2")).isEqualTo(2);
+        assertThat(Calc.run("2+2")).isEqualTo(4);
     }
 
     @Test
