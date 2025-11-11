@@ -2,7 +2,14 @@ package com.back;
 
 public class Calc {
     public static int run(String input) {
-        return returnSum(input);
+        if (input.contains("*")){
+            String[] s = input.split("\\*");
+
+            return Integer.parseInt(s[0].trim()) * Integer.parseInt(s[1].trim());
+        }else{
+            return returnSum(input);
+        }
+
     }
 
     private static int returnSum(String s) {
