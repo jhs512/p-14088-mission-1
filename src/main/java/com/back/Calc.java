@@ -1,10 +1,6 @@
 package com.back;
 
 public class Calc {
-    // a + (b + c)
-    // a + (b - c)
-    // (a - b) + c
-    // a - b - c
     public static int run(String input) {
         return returnSum(input);
     }
