@@ -4,8 +4,11 @@ public class Calc {
     public static int run(String input) {
         if (input.contains("*")){
             String[] s = input.split("\\*");
-
-            return Integer.parseInt(s[0].trim()) * Integer.parseInt(s[1].trim());
+            int mul = 1;
+            for(String part : s){
+                mul *= Integer.parseInt(part.trim());
+            }
+            return mul;
         }else{
             return returnSum(input);
         }
