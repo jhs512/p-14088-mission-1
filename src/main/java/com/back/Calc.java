@@ -5,7 +5,11 @@ public class Calc {
 
         String[] leftValues = input.split("\\+");
         if (leftValues.length == 3){
-            return 60;
+            int a = Integer.parseInt(leftValues[0].trim());
+            int b = Integer.parseInt(leftValues[1].trim());
+            int c = Integer.parseInt(leftValues[2].trim());
+            return a + b + c;
+
         }
         if(leftValues.length == 2){
             int a = Integer.parseInt(leftValues[0].trim());
