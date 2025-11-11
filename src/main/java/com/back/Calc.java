@@ -3,32 +3,51 @@ package com.back;
 public class Calc {
     public static int run(String input) {
 
-        String[] leftValues = input.split("\\+");
         if (input.contains("+") && input.contains("-")){
-            String[] firstSplit = input.split("-",2);
-            String[] plusSplit = firstSplit[1].split("\\+");
-            int a = Integer.parseInt(firstSplit[0].trim());
-            int b = Integer.parseInt(plusSplit[0].trim());
-            int c = Integer.parseInt(plusSplit[1].trim());
+            String[] plusSplit2 = input.split("\\+");
+            String[] minusSplit2 = input.split("-");
 
-            return a-b+c;
+            if (plusSplit2[0].contains("-")) {
+                String[] plusMinusSplit2 = plusSplit2[0].split("-");
+                int a = Integer.parseInt(plusMinusSplit2[0].trim());
+                int b = Integer.parseInt(plusMinusSplit2[1].trim());
+                int c = Integer.parseInt(plusSplit2[1].trim());
+                return a - b + c;
+
+            } else if (plusSplit2[1].contains("-")) {
+                String[] plusMinusSplit2 = plusSplit2[1].split("-");
+                int a = Integer.parseInt(plusSplit2[0].trim());
+                int b = Integer.parseInt(plusMinusSplit2[0].trim());
+                int c = Integer.parseInt(plusMinusSplit2[1].trim());
+
+                return a + b - c;
+            }
         }
-        if (leftValues.length == 3){
-            int a = Integer.parseInt(leftValues[0].trim());
-            int b = Integer.parseInt(leftValues[1].trim());
-            int c = Integer.parseInt(leftValues[2].trim());
-            return a + b + c;
-        }
-        if(leftValues.length == 2){
-            int a = Integer.parseInt(leftValues[0].trim());
-            int b = Integer.parseInt(leftValues[1].trim());
+
+        String[] plusSplit = input.split("\\+");
+        String[] minusSplit = input.split("-");
+        if (plusSplit.length == 2){
+            int a = Integer.parseInt(plusSplit[0].trim());
+            int b = Integer.parseInt(plusSplit[1].trim());
             return a + b;
         }
-        leftValues = input.split("-",2);
-        if(leftValues.length == 2){
-            int a = Integer.parseInt(leftValues[0].trim());
-            int b = Integer.parseInt(leftValues[1].trim());
+        if(minusSplit.length == 2) {
+            int a = Integer.parseInt(minusSplit[0].trim());
+            int b = Integer.parseInt(minusSplit[1].trim());
             return a - b;
+        }
+        if(plusSplit.length == 3) {
+            int a = Integer.parseInt(plusSplit[0].trim());
+            int b = Integer.parseInt(plusSplit[1].trim());
+            int c = Integer.parseInt(plusSplit[2].trim());
+
+            return a + b + c;
+        }
+        if(minusSplit.length == 3) {
+            int a = Integer.parseInt(minusSplit[0].trim());
+            int b = Integer.parseInt(minusSplit[1].trim());
+            int c = Integer.parseInt(minusSplit[2].trim());
+            return a - b - c;
         }
 
         return 0;
